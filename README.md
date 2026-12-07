@@ -32,7 +32,7 @@ A web-based academic portal for assignment submission and review. Students can s
 
    ```sh
    git clone <repository-url>
-   cd online-assignment-submission-portal
+   cd online-assignment-submission
    ```
 
 2. Install dependencies:
