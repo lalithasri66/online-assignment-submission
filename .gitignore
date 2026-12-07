@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Runtime data and uploaded assignments
+portal.db
+portal.db-shm
+portal.db-wal
+portal.db-journal
+uploads/
+
+# Local tools and OCR assets
+*.exe
+*.traineddata
+
+# Local/editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db
+/datetime
+/COURSE_VERIFICATION_REPORT.md
+
+# Source files containing real student roster data (keep local; do not publish)
+/seed_aiml.js
+/seed_civil.js
+/seed_cse_y1.js
+/seed_cse_y2.js
+/seed_cse_y3.js
+/seed_cse_y4.js
+/seed_eee_y1.js
+/seed_eee_y2.js
+/seed_eee_y3.js
+/seed_eee_y4.js
+/seed_it_y1.js
+/seed_me.js
+/seed_missing_students.js

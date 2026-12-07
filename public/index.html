@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Assignment Submission Portal</title>
+  <meta name="description" content="Secure web-based academic management system for digital assignment submission, validation, and administrative control.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Sidebar / Navigation -->
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">📘</div>
+      <span class="sidebar-title">OASP</span>
+      <button class="sidebar-close" onclick="toggleSidebar()">&times;</button>
+    </div>
+    <div class="sidebar-nav" id="sidebar-nav"></div>
+    <div class="sidebar-footer">
+      <button class="btn btn-logout" onclick="logout()">
+        <span class="btn-icon">🚪</span> Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Overlay for mobile sidebar -->
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Top bar -->
+  <header id="topbar" class="topbar hidden">
+    <button class="hamburger" onclick="toggleSidebar()" id="hamburger-btn">
+      <span></span><span></span><span></span>
+    </button>
+    <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+    <div class="topbar-user" id="topbar-user"></div>
+  </header>
+
+  <!-- Main content area -->
+  <main id="app" class="main-content">
+    <!-- Login Screen (default) -->
+    <div id="login-screen" class="login-screen">
+      <div class="login-particles" id="particles"></div>
+      <div class="login-container">
+        <div class="login-brand">
+          <div class="login-logo-anim">📘</div>
+          <h1>Assignment Portal</h1>
+          <p>Online Academic Submission System</p>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="role-selector" id="role-selector">
+          <button class="role-card" onclick="selectRole('student')" id="role-student">
+            <div class="role-icon">🎓</div>
+            <div class="role-name">Student</div>
+            <div class="role-desc">Submit assignments</div>
+          </button>
+          <button class="role-card" onclick="selectRole('teacher')" id="role-teacher">
+            <div class="role-icon">👩‍🏫</div>
+            <div class="role-name">Teacher</div>
+            <div class="role-desc">Review submissions</div>
+          </button>
+          <button class="role-card" onclick="selectRole('admin')" id="role-admin">
+            <div class="role-icon">⚙️</div>
+            <div class="role-name">Admin</div>
+            <div class="role-desc">System control</div>
+          </button>
+        </div>
+
+        <!-- Student Login Form -->
+        <form class="login-form hidden" id="form-student" onsubmit="loginStudent(event)">
+          <h2>🎓 Student Login</h2>
+          <div class="input-group">
+            <input type="text" id="student-id" placeholder="Student ID (e.g., S001)" required autocomplete="username">
+            <label>Student ID</label>
+          </div>
+          <div class="input-group">
+            <input type="password" id="student-pass" placeholder="Password" required autocomplete="current-password">
+            <label>Password</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="student-login-btn">Sign In</button>
+          <button type="button" class="btn btn-ghost btn-full" onclick="selectRole(null)">← Back</button>
+          <div class="login-hint">Demo: DEMO-CSE-Y1 / demo123</div>
+        </form>
+
+        <!-- Teacher OTP Login Form -->
+        <form class="login-form hidden" id="form-teacher" onsubmit="handleTeacherAuth(event)">
+          <h2>👩‍🏫 Teacher Login</h2>
+          <div id="teacher-step1">
+            <div class="input-group">
+              <input type="text" id="teacher-id" placeholder="Teacher ID (e.g., T001)" required>
+              <label>Teacher ID</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Request OTP</button>
+          </div>
+          <div id="teacher-step2" class="hidden">
+            <div class="otp-sent-msg" id="otp-msg"></div>
+            <div class="input-group">
+              <input type="text" id="teacher-otp" placeholder="Enter 6-digit OTP" maxlength="6" pattern="[0-9]{6}">
+              <label>OTP Code</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Verify OTP</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-full" onclick="selectRole(null)">← Back</button>
+          <div class="login-hint">Demo: T001 (OTP shown on page)</div>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form class="login-form hidden" id="form-admin" onsubmit="loginAdmin(event)">
+          <h2>⚙️ Admin Login</h2>
+          <div class="input-group">
+            <input type="text" id="admin-user" placeholder="Username" required autocomplete="username">
+            <label>Username</label>
+          </div>
+          <div class="input-group">
+            <input type="password" id="admin-pass" placeholder="Password" required autocomplete="current-password">
+            <label>Password</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          <button type="button" class="btn btn-ghost btn-full" onclick="selectRole(null)">← Back</button>
+          <div class="login-hint">Demo: admin / admin123</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard Content Area -->
+    <div id="dashboard" class="dashboard hidden"></div>
+  </main>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
